@@ -18,6 +18,9 @@ use Psr\Http\Message\ServerRequestInterface;
 use Spryker\Zed\Oauth\Business\Model\League\Grant\GrantTypeInterface;
 use Spryker\Zed\OauthWarehouse\OauthWarehouseConfig;
 
+/**
+ * @property \Spryker\Zed\Oauth\Business\Model\League\Repositories\UserRepositoryInterface $userRepository
+ */
 class WarehouseTokenGrantType extends AbstractGrant implements GrantTypeInterface
 {
     /**
@@ -29,11 +32,6 @@ class WarehouseTokenGrantType extends AbstractGrant implements GrantTypeInterfac
      * @var string
      */
     protected const REQUEST_PARAMETER_SCOPE = 'scope';
-
-    /**
-     * @var \Spryker\Zed\Oauth\Business\Model\League\Repositories\UserRepositoryInterface
-     */
-    protected $userRepository;
 
     public function respondToAccessTokenRequest(
         ServerRequestInterface $request,
